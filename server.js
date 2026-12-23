@@ -79,7 +79,10 @@ app.get("*", (_req, res) => {
 });
 
 const PORT = Number(process.env.PORT) || 8080;
-const host = process.env.K_SERVICE ? "0.0.0.0" : "127.0.0.1";
+const host =
+  process.env.K_SERVICE || process.env.RENDER || process.env.RAILWAY_ENVIRONMENT
+    ? "0.0.0.0"
+    : "127.0.0.1";
 
 app.listen(PORT, host, () => {
   console.log(`Gridiron AI War Room (510 Prospects) running at http://localhost:${PORT}`);

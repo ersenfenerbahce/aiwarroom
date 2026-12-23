@@ -416,32 +416,38 @@ function simulateCustomProspect(input) {
 async function callGeminiAgent(systemPrompt, userPrompt) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return { text: null, mode: "deterministic" };
-  const model = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 14000);
-    const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({
-        model,
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
-        ],
-        temperature: 0.45,
-        max_tokens: 340,
-      }),
-      signal: controller.signal,
-    });
-    clearTimeout(timer);
-    if (!resp.ok) return { text: null, mode: "deterministic" };
-    const data = await resp.json();
-    const text = data?.choices?.[0]?.message?.content?.trim();
-    return text ? { text, mode: "live_ai", model } : { text: null, mode: "deterministic" };
-  } catch {
-    return { text: null, mode: "deterministic" };
+  const models = Array.from(
+    new Set([process.env.GEMINI_MODEL, "gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"].filter(Boolean))
+  );
+  for (const model of models) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 14000);
+      const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+        body: JSON.stringify({
+          model,
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userPrompt },
+          ],
+          temperature: 0.45,
+          max_tokens: 340,
+        }),
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      if (resp.status === 404) continue;
+      if (!resp.ok) return { text: null, mode: "deterministic" };
+      const data = await resp.json();
+      const text = data?.choices?.[0]?.message?.content?.trim();
+      if (text) return { text, mode: "live_ai", model };
+    } catch {
+      return { text: null, mode: "deterministic" };
+    }
   }
+  return { text: null, mode: "deterministic" };
 }
 
 function buildToolSummaryForAgent(agentId, dossier, compareDossier) {
