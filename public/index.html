@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gridiron AI War Room — 510 NFL Prospects • 6 Position AI Scouts</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">GW</div>
+        <div>
+          <h1>Gridiron AI War Room</h1>
+          <p class="brand-sub">510 Real NFL Prospects (2023–2025) • 6 Position-Expert AI Scouts • 10 Hz Combine Physics</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <label class="scheme-picker">
+          <span>Team Scheme:</span>
+          <select id="globalScheme"></select>
+        </label>
+        <div id="aiModePill" class="status-pill">Loading 510 Players...</div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="warroom" role="tab">1. AI War Room Debate</button>
+      <button class="tab" data-tab="matrix" role="tab">2. All-Position Scouting Matrix</button>
+      <button class="tab" data-tab="lab" role="tab">3. 2027 Rookie Simulator Lab</button>
+      <button class="tab" data-tab="blueprint" role="tab">4. Inside the 6 AI Scouts</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ================================================================ -->
+    <!-- TAB 1: LIVE MULTI-AGENT WAR ROOM (ALL 510 PROSPECTS)             -->
+    <!-- ================================================================ -->
+    <section id="tab-warroom" class="tab-panel active">
+      <div class="warroom-grid">
+        <aside class="card sidebar-card">
+          <h2>Run a Draft-Room Debate</h2>
+          <p class="muted small">Filter any position room or search all <strong>510 real prospects</strong>. The War Room automatically convenes the right position coach, opposing matchup scout, and Head GM.</p>
+
+          <div class="field">
+            <label for="wrRoomFilter">Position Scouting Room</label>
+            <select id="wrRoomFilter">
+              <option value="ALL">All 510 NFL Prospects</option>
+              <option value="TE">Tight Ends — TE (43)</option>
+              <option value="WR">Wide Receivers — WR (106)</option>
+              <option value="DL_EDGE">Pass Rushers &amp; D-Line — DE/DT/EDGE (118)</option>
+              <option value="OL">Offensive Line — T/G/C (121)</option>
+              <option value="DB">Defensive Backs &amp; Hybrids — CB/S (122)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="wrSearch">Quick Search by Name</label>
+            <input id="wrSearch" type="text" placeholder="Type Puka, Will Anderson, Brian Branch, Kraft..." autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="wrProspectA">Primary Prospect</label>
+            <select id="wrProspectA"></select>
+          </div>
+
+          <div class="field">
+            <label for="wrProspectB">Compare Against (Optional)</label>
+            <select id="wrProspectB">
+              <option value="">— Single Prospect Evaluation —</option>
+            </select>
+          </div>
+
+          <button id="btnRunDebate" class="btn btn-primary btn-full">Run 4-Agent War Room Debate</button>
+
+          <div class="divider"></div>
+          <h3 class="mini-head">All-Position Showcase Scenarios</h3>
+          <div class="chip-stack">
+            <button class="preset-chip" data-preset="puka">WR All-Pro Sleeper: Puka Nacua (Rd 5, No 40!)</button>
+            <button class="preset-chip" data-preset="gadsden">TE Opt-Out Gem: Oronde Gadsden (Rd 5, No 40!)</button>
+            <button class="preset-chip" data-preset="anderson_verse">Pass-Rush Clash: Will Anderson vs Jared Verse</button>
+            <button class="preset-chip" data-preset="branch">DB Slow-40 Pro Bowler: Brian Branch (4.58s)</button>
+            <button class="preset-chip" data-preset="helm_reiman">TE Sleeper vs Trap: Gunnar Helm vs Tip Reiman</button>
+            <button class="preset-chip" data-preset="bass">Undrafted OL Gem: T.J. Bass (5.0% Pressures)</button>
+            <button class="preset-chip" data-preset="board">Ask Full Room: Best Sleepers Across All 510?</button>
+          </div>
+
+          <div class="divider"></div>
+          <h3 class="mini-head">6 Specialist Scouts On Staff</h3>
+          <div id="agentRosterMini" class="agent-roster-mini"></div>
+        </aside>
+
+        <div class="warroom-main">
+          <div id="warroomBanner" class="card summary-strip hidden"></div>
+
+          <div class="card transcript-card">
+            <div class="card-head">
+              <div>
+                <h2 id="transcriptTitle">War Room Roundtable (510 NFL Prospects)</h2>
+                <p id="transcriptSub" class="muted small">Pick any player or click a showcase scenario to watch your Position Scouts debate live.</p>
+              </div>
+              <span id="transcriptBadge" class="pill-neutral">Ready</span>
+            </div>
+
+            <div id="transcriptFeed" class="transcript-feed">
+              <div class="empty-state">
+                <div class="empty-icon">🏈</div>
+                <h3>All 6 Position Scout Agents Ready Across 510 Players</h3>
+                <p>Click any scenario on the left—like <strong>Puka Nacua (WR)</strong>, <strong>Will Anderson vs Jared Verse (EDGE)</strong>, <strong>Brian Branch (DB)</strong>, or <strong>Oronde Gadsden (TE)</strong>—to watch each specialist pull verified 10 Hz Combine physics before making their call.</p>
+              </div>
+            </div>
+
+            <form id="chatForm" class="chat-bar">
+              <select id="chatTarget" class="chat-target" title="Choose who answers">
+                <option value="all">Full War Room (Auto-Match Scouts)</option>
+                <option value="te_scout">Coach Vance (Tight Ends)</option>
+                <option value="wr_scout">Coach Sterling (Wide Receivers)</option>
+                <option value="dl_scout">Coach Striker (Pass Rush / DL)</option>
+                <option value="ol_scout">Coach Kowalski (O-Line / Blocking)</option>
+                <option value="db_scout">Coach Lockdown (DBs / Coverage)</option>
+                <option value="gm_agent">Director Hayes (Head GM)</option>
+              </select>
+              <input id="chatInput" type="text" placeholder="Ask about ANY of the 510 players (e.g., 'Compare Puka Nacua vs Rome Odunze' or 'Why did Tuli Tuipulotu make the Pro Bowl?')..." autocomplete="off" />
+              <button type="submit" class="btn btn-dark">Ask</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 2: INTERACTIVE ALL-POSITION MATRIX & DOSSIERS                -->
+    <!-- ================================================================ -->
+    <section id="tab-matrix" class="tab-panel">
+      <div class="room-pills" id="matrixRoomPills">
+        <button class="room-pill active" data-room="TE">Tight Ends (43)</button>
+        <button class="room-pill" data-room="WR">Wide Receivers (106)</button>
+        <button class="room-pill" data-room="DL_EDGE">Pass Rush / D-Line (118)</button>
+        <button class="room-pill" data-room="OL">Offensive Line (121)</button>
+        <button class="room-pill" data-room="DB">Defensive Backs (122)</button>
+      </div>
+
+      <div id="matrixKpiRow" class="kpi-row"></div>
+
+      <div class="matrix-grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 id="matrixTitle">Two-Axis Front-Office Matrix</h2>
+              <p id="matrixSubtitle" class="muted small">Click any bubble to inspect their full 10 Hz physics dossier and nearest verified NFL comps.</p>
+            </div>
+            <div class="filter-row">
+              <select id="filterYear">
+                <option value="all">All Classes (2023–25)</option>
+                <option value="2025">2025 Class</option>
+                <option value="2024">2024 Class</option>
+                <option value="2023">2023 Class</option>
+              </select>
+              <label class="toggle-inline">
+                <input type="checkbox" id="filterActiveOnly" checked />
+                <span>Active Starters/Contributors</span>
+              </label>
+              <label class="toggle-inline">
+                <input type="checkbox" id="filterOptOutOnly" />
+                <span>Skipped 40 Only</span>
+              </label>
+            </div>
+          </div>
+          <div class="svg-wrap">
+            <svg id="matrixSvg" viewBox="0 0 760 460" preserveAspectRatio="xMidYMid meet"></svg>
+            <div id="matrixTooltip" class="svg-tooltip hidden"></div>
+          </div>
+        </div>
+
+        <aside class="card dossier-card" id="dossierPanel">
+          <div class="empty-state small-empty">
+            <p>Select any player dot on the matrix to view their complete 10 Hz physics dossier.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: CUSTOM 2027 ROOKIE SIMULATOR LAB (ALL 5 POSITIONS!)       -->
+    <!-- ================================================================ -->
+    <section id="tab-lab" class="tab-panel">
+      <div class="lab-grid">
+        <div class="card">
+          <h2>Simulate Any 2027 Combine Prospect</h2>
+          <p class="muted small">Choose a position room, drag the 10 Hz Combine drill sliders, find his closest real NFL comps out of our 510 players, and send him to your AI Scouts for a live draft verdict!</p>
+
+          <div class="slider-row-2">
+            <div class="field">
+              <label for="simRoom">Position Scouting Room</label>
+              <select id="simRoom">
+                <option value="TE">Tight End (TE)</option>
+                <option value="WR">Wide Receiver (WR)</option>
+                <option value="DL_EDGE">Pass Rusher / D-Line (DE/DT)</option>
+                <option value="OL">Offensive Line (T/G/C)</option>
+                <option value="DB">Defensive Back (CB/S)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="simName">Prospect Name</label>
+              <input id="simName" type="text" value="Marcus Vance (2027 Prospect)" />
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="simWeight">Combine Weight</label>
+              <strong id="valWeight">252 lbs</strong>
+            </div>
+            <input id="simWeight" type="range" min="228" max="276" step="1" value="252" />
+          </div>
+
+          <div id="dynamicPillarSliders"></div>
+
+          <div class="slider-row-2">
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="simForty">40-Yard Dash</label>
+                <strong id="valForty">4.76s</strong>
+              </div>
+              <input id="simForty" type="range" min="4.25" max="5.45" step="0.01" value="4.76" />
+              <label class="toggle-inline mt-6">
+                <input type="checkbox" id="simOptOut" />
+                <span>Prospect skipped 40 (Opt-Out!)</span>
+              </label>
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="simNgs">Conventional NGS Athleticism</label>
+                <strong id="valNgs">64 / 100</strong>
+              </div>
+              <input id="simNgs" type="range" min="50" max="98" step="1" value="64" />
+            </div>
+          </div>
+
+          <button id="btnSimDebate" class="btn btn-primary btn-full mt-12">Ask Position Scouts &amp; GM to Grade This Rookie →</button>
+        </div>
+
+        <div class="card" id="simOutputCard">
+          <h2>Live 10 Hz Physics Projection</h2>
+          <div id="simResults"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 4: INSIDE THE 6 AI SCOUTS (LEARNING BLUEPRINT)               -->
+    <!-- ================================================================ -->
+    <section id="tab-blueprint" class="tab-panel">
+      <div class="card mb-16">
+        <h2>Full-Roster Multi-Agent Architecture (510 NFL Prospects • 6 Expert Agents)</h2>
+        <p class="muted">Across all 510 Combine prospects, <strong>64% skipped the 3-Cone</strong> (including <strong>80% of DBs</strong> and <strong>70% of WRs</strong>), yet <strong>100% completed tracked position drills</strong>. Every Position Scout below runs verified 10 Hz math tools first, then debates the opposing matchup scout before the Head GM makes the final call.</p>
+        <div class="arch-flow">
+          <div class="arch-step">
+            <div class="arch-num">Step 1 • Real Kaggle Data</div>
+            <strong>510 Prospects × 10 Hz Physics</strong>
+            <p>Crunched 2.2 GB of Combine &amp; regular-season NFL tracking into within-year position physics profiles.</p>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-step">
+            <div class="arch-num">Step 2 • Auto-Matched Panel</div>
+            <strong>Primary + Matchup Scouts</strong>
+            <p>Scout a WR? WR + DB + TE coaches weigh in. Scout an EDGE? DL + O-Line + DB coaches debate!</p>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-step">
+            <div class="arch-num">Step 3 • Scheme-Aware GM</div>
+            <strong>Director Hayes Final Verdict</strong>
+            <p>Weighs movement upside vs. physical bulk under your selected Team Scheme philosophy.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="blueprintCards" class="blueprint-grid"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "gridiron-ai-war-room",
+  "version": "1.0.0",
+  "description": "Multi-Agent NFL Tight End & Passing-Game Scouting War Room powered by 10 Hz Combine Route Physics",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
